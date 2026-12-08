@@ -246,6 +246,8 @@
           <li><a href="#tables">Таблицы</a></li>
           <li><a href="#forms">Формы</a></li>
           <li><a href="#css">Введение в CSS</a></li>
+          <li><a href="#fonts">Шрифты и текст</a></li>
+          <li><a href="#box-model">Блочная модель</a></li>
         </ol>
       </div>
 
@@ -1561,12 +1563,6 @@
         тёмно-зелёными размером 40 пикселей.
       </p>
 
-      <div class="warning">
-        <strong>Частая ошибка:</strong> забыть точку с запятой
-        <code>;</code> после объявления или фигурную скобку <code>}</code> в
-        конце блока. Тогда следующее правило может не сработать.
-      </div>
-
       <h3>Базовые селекторы</h3>
 
       <table>
@@ -1714,18 +1710,11 @@ footer a {
         </tr>
       </table>
 
-      <p>
-        Цвет можно записывать кодом <code>#rrggbb</code>, например
-        <code>#1f4e5f</code>: первые две цифры отвечают за красный, следующие
-        две - за зелёный, последние две - за синий.
-      </p>
-
       <h3>Комментарии в CSS</h3>
 
       <p>
         Комментарий начинается с <code>/*</code> и заканчивается
-        <code>*/</code>. Браузер его не читает, а человек понимает, зачем
-        написано правило:
+        <code>*/</code>.
       </p>
 
       <pre><code>/* Фон и основной шрифт всей страницы */
@@ -1734,11 +1723,6 @@ body {
     color: #2d3142;
 }</code></pre>
 
-      <p>
-        Пишите короткие комментарии к каждой группе правил. Через месяц вы
-        скажете себе спасибо.
-      </p>
-
       <h3>Как проверить стили в браузере</h3>
 
       <ol>
@@ -1746,73 +1730,643 @@ body {
           Откройте страницу и нажмите <code>F12</code> или
           <code>Ctrl + Shift + I</code>.
         </li>
-        <!-- <li>Выберите инструмент «стрелка» (Inspect / Исследовать).</li> -->
+
         <li>Щёлкните по элементу в коде.</li>
         <li>
-          На панели Styles видно, какие правила применились. Зачёркнутые правила
+          На панели styles видно, какие правила применились. Зачёркнутые правила
           перебиты более сильными.
         </li>
       </ol>
 
-      <h3>Частые ошибки</h3>
+      <!-- ! не пиши "Что мы пока не трогаем". Это лишнее -->
+      <!-- ! "Частые ошибки" тоже можно не писать -->
+
+      <!-- ==================== 13. ШРИФТЫ И ТЕКСТ ==================== -->
+      <h2 id="fonts">13. Шрифты и текст</h2>
+
+      <h3>Насыщенность и начертание</h3>
+
+      <p><code>font-weight</code> задаёт толщину букв. Основные значения:</p>
 
       <table>
         <tr>
-          <th>Проблема</th>
-          <th>Что проверить</th>
+          <th>Значение</th>
+          <th>Смысл</th>
+          <th>Когда использовать</th>
         </tr>
         <tr>
-          <td>Стили не применились</td>
-          <td>
-            Путь в <code>href</code>, имя файла,
-            <code>&lt;link&gt;</code> внутри <code>&lt;head&gt;</code>
-          </td>
+          <td><code>400</code>, <code>normal</code></td>
+          <td>Обычный текст</td>
+          <td>Основной набор</td>
         </tr>
         <tr>
-          <td>В браузере виден код CSS</td>
-          <td>Открыт <code>style.css</code>, а не <code>index.html</code></td>
+          <td><code>700</code>, <code>bold</code></td>
+          <td>Полужирный</td>
+          <td>Акценты, заголовки</td>
         </tr>
         <tr>
-          <td>Класс не работает</td>
-          <td>
-            В HTML <code>class="lead"</code>, в CSS <code>.lead</code> с точкой
-          </td>
+          <td><code>300</code></td>
+          <td>Светлый</td>
+          <td>Большие декоративные заголовки</td>
         </tr>
         <tr>
-          <td>id не работает</td>
-          <td>
-            В HTML <code>id="facts"</code>, в CSS <code>#facts</code> с решёткой
-          </td>
-        </tr>
-        <tr>
-          <td>Группировка не работает</td>
-          <td>
-            Между селекторами нужна запятая: <code>h1, h2</code>, а не
-            <code>h1 h2</code>
-          </td>
-        </tr>
-        <tr>
-          <td>Вложенный селектор не работает</td>
-          <td>
-            Между селекторами нужен пробел: <code>header a</code>, а не
-            <code>header, a</code>
-          </td>
-        </tr>
-        <tr>
-          <td>Правило не работает</td>
-          <td>
-            Точка с запятой в конце объявления, двоеточие после свойства, скобка
-            в конце блока
-          </td>
-        </tr>
-        <tr>
-          <td>Файл не сохранился</td>
-          <td>
-            <code>Ctrl + S</code>, затем <code>F5</code> или
-            <code>Ctrl + F5</code>
-          </td>
+          <td><code>500</code></td>
+          <td>Средний</td>
+          <td>Если шрифт поддерживает</td>
         </tr>
       </table>
+
+      <pre><code>p {
+    font-weight: 400;
+}
+
+strong {
+    font-weight: 700;
+}</code></pre>
+
+      <div class="note">
+        <strong>Важно:</strong> если в шрифте нет нужного начертания, браузер
+        округлит значение до ближайшего доступного. Подключение шрифта с нужными
+        весами решает эту проблему.
+      </div>
+
+      <p><code>font-style</code> отвечает за наклон:</p>
+
+      <table>
+        <tr>
+          <th>Значение</th>
+          <th>Результат</th>
+        </tr>
+        <tr>
+          <td><code>normal</code></td>
+          <td>Обычное начертание</td>
+        </tr>
+        <tr>
+          <td><code>italic</code></td>
+          <td>Курсив</td>
+        </tr>
+        <tr>
+          <td><code>oblique</code></td>
+          <td>Наклонное начертание</td>
+        </tr>
+      </table>
+
+      <pre><code>.subtitle {
+    font-style: italic;
+}</code></pre>
+
+      <p>
+        Тег <code>&lt;strong&gt;</code> означает важность и по умолчанию
+        полужирный. Тег <code>&lt;em&gt;</code> означает смысловое ударение и по
+        умолчанию курсив. Если нужен только внешний вид без смысла, используйте
+        CSS.
+      </p>
+
+      <h3>Регистр и интервалы</h3>
+
+      <p><code>text-transform</code> меняет регистр букв при отображении:</p>
+
+      <table>
+        <tr>
+          <th>Значение</th>
+          <th>Пример</th>
+        </tr>
+        <tr>
+          <td><code>uppercase</code></td>
+          <td>ВСЕ ЗАГЛАВНЫЕ</td>
+        </tr>
+        <tr>
+          <td><code>lowercase</code></td>
+          <td>все строчные</td>
+        </tr>
+        <tr>
+          <td><code>capitalize</code></td>
+          <td>Каждое Слово С Заглавной</td>
+        </tr>
+        <tr>
+          <td><code>none</code></td>
+          <td>Как написано в HTML</td>
+        </tr>
+      </table>
+
+      <pre><code>h1 {
+    text-transform: uppercase;
+}</code></pre>
+
+      <p>
+        <code>letter-spacing</code> добавляет расстояние между буквами, а
+        <code>word-spacing</code> - между словами:
+      </p>
+
+      <pre><code>h1 {
+    letter-spacing: 1.5px;
+    word-spacing: 4px;
+}</code></pre>
+
+      <p>
+        <code>text-indent</code> сдвигает первую строку абзаца. Так оформляют
+        книги и статьи:
+      </p>
+
+      <pre><code>.lead {
+    text-indent: 24px;
+}</code></pre>
+
+      <h3>Наследование</h3>
+
+      <p>
+        Шрифтовые свойства и цвет текста наследуются от родителя к потомкам.
+        Если задать шрифт для <code>body</code>, его получат абзацы, списки и
+        ссылки.
+      </p>
+
+      <pre><code>body {
+    font-family: "PT Serif", Georgia, serif;
+}
+
+h1,
+h2 {
+    font-family: "PT Sans", Arial, sans-serif;
+}</code></pre>
+
+      <table>
+        <tr>
+          <th>Наследуется</th>
+          <th>Не наследуется</th>
+        </tr>
+        <tr>
+          <td><code>font-family</code></td>
+          <td><code>background-color</code></td>
+        </tr>
+        <tr>
+          <td><code>font-size</code></td>
+          <td><code>border</code></td>
+        </tr>
+        <tr>
+          <td><code>font-weight</code></td>
+          <td><code>margin</code></td>
+        </tr>
+        <tr>
+          <td><code>font-style</code></td>
+          <td><code>padding</code></td>
+        </tr>
+        <tr>
+          <td><code>line-height</code></td>
+          <td><code>width</code></td>
+        </tr>
+        <tr>
+          <td><code>color</code></td>
+          <td><code>height</code></td>
+        </tr>
+        <tr>
+          <td><code>text-align</code></td>
+          <td><code>display</code></td>
+        </tr>
+      </table>
+
+      <div class="note">
+        <strong>Наследование и специфичность - разные вещи.</strong>
+        Наследование даёт значение, если своего правила нет. Специфичность
+        решает, какое из нескольких правил победит.
+      </div>
+
+      <h3>Подключение шрифтов</h3>
+
+      <div class="note">
+        <strong>Это дополнительный раздел.</strong> Способы ниже пригодятся,
+        если понадобится подключить другой шрифт.
+      </div>
+
+      <p>
+        Чтобы шрифт выглядел одинаково на всех устройствах, его подключают из
+        внешнего источника. Есть два основных способа.
+      </p>
+
+      <h4>Способ 1. Google Fonts через ссылку</h4>
+
+      <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link
+  href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;amp;display=swap"
+  rel="stylesheet"
+&gt;
+&lt;link
+  href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;amp;display=swap"
+  rel="stylesheet"
+&gt;
+&lt;link
+  href="https://fonts.googleapis.com/css2?family=PT+Serif:ital@1&amp;amp;display=swap"
+  rel="stylesheet"
+&gt;</code></pre>
+
+      <pre><code>body {
+    font-family: "PT Serif", Georgia, "Times New Roman", serif;
+}
+
+h1,
+h2 {
+    font-family: "PT Sans", Arial, sans-serif;
+}</code></pre>
+
+      <h4>Способ 2. Локальный файл через @font-face</h4>
+
+      <pre><code>@font-face {
+    font-family: "PT Serif";
+    src: url("fonts/pt-serif-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: "PT Serif", Georgia, serif;
+}</code></pre>
+
+      <p>
+        Для полужирного и курсивного начертаний добавляют отдельные правила
+        <code>@font-face</code> с другими <code>font-weight</code> и
+        <code>font-style</code>.
+      </p>
+
+      <table>
+        <tr>
+          <th>Способ</th>
+          <th>Плюсы</th>
+          <th>Минусы</th>
+        </tr>
+        <tr>
+          <td>Google Fonts, <code>&lt;link&gt;</code></td>
+          <td>Просто, файлы не нужны</td>
+          <td>Нужен интернет</td>
+        </tr>
+        <tr>
+          <td>Локальный <code>@font-face</code></td>
+          <td>Работает офлайн, полный контроль</td>
+          <td>Нужно скачать и разложить файлы</td>
+        </tr>
+        <tr>
+          <td><code>@import</code> в CSS</td>
+          <td>Одна строка в CSS</td>
+          <td>Загрузка начинается позже</td>
+        </tr>
+      </table>
+
+      <div class="note">
+        <strong>Всегда указывайте запасной шрифт.</strong> Если внешний шрифт не
+        загрузился, страница должна остаться читаемой:
+        <code>font-family: "PT Serif", Georgia, serif;</code>.
+      </div>
+
+      <!-- ==================== 14. БЛОЧНАЯ МОДЕЛЬ ==================== -->
+      <h2 id="box-model">14. Блочная модель</h2>
+
+      <p>
+        Каждый элемент на странице браузер представляет как прямоугольную
+        коробку. У неё есть четыре части: содержимое, внутренний отступ, рамка и
+        внешний отступ.
+      </p>
+
+      <pre><code>┌─────────────────────────────────────────────┐
+│                  margin                     │
+│   ┌─────────────────────────────────────┐   │
+│   │               border                │   │
+│   │   ┌─────────────────────────────┐   │   │
+│   │   │          padding            │   │   │
+│   │   │   ┌─────────────────────┐   │   │   │
+│   │   │   │      content        │   │   │   │
+│   │   │   │  текст или картинка │   │   │   │
+│   │   │   └─────────────────────┘   │   │   │
+│   │   └─────────────────────────────┘   │   │
+│   └─────────────────────────────────────┘   │
+└─────────────────────────────────────────────┘</code></pre>
+
+      <table>
+        <tr>
+          <th>Часть</th>
+          <th>Что это</th>
+          <th>Свойство</th>
+        </tr>
+        <tr>
+          <td>content</td>
+          <td>Содержимое: текст, картинка, другая разметка</td>
+          <td><code>width</code>, <code>height</code></td>
+        </tr>
+        <tr>
+          <td>padding</td>
+          <td>Внутренний отступ: от content до рамки</td>
+          <td><code>padding</code></td>
+        </tr>
+        <tr>
+          <td>border</td>
+          <td>Рамка вокруг padding и content</td>
+          <td><code>border</code></td>
+        </tr>
+        <tr>
+          <td>margin</td>
+          <td>Внешний отступ: от рамки до соседних блоков</td>
+          <td><code>margin</code></td>
+        </tr>
+      </table>
+
+      <div class="note">
+        <strong>Запомните:</strong> <code>padding</code> - внутри рамки,
+        <code>margin</code> - снаружи. Рамка <code>border</code> находится между
+        ними.
+      </div>
+
+      <h3>Ширина и высота</h3>
+
+      <pre><code>.card {
+    width: 400px;
+    height: 200px;
+}</code></pre>
+
+      <p>
+        По умолчанию <code>width</code> и <code>height</code> задают размер
+        только содержимого. Padding и border добавляются сверху. Это режим
+        <code>box-sizing: content-box</code>.
+      </p>
+
+      <p>Например:</p>
+
+      <pre><code>.card {
+    width: 400px;
+    padding: 20px;
+    border: 2px solid #333333;
+}</code></pre>
+
+      <p>
+        Реальная ширина блока будет
+        <code>400 + 20 + 20 + 2 + 2 = 444px</code>. Мы просили 400px, а получили
+        444px.
+      </p>
+
+      <h4>box-sizing: border-box</h4>
+
+      <pre><code>.card {
+    box-sizing: border-box;
+    width: 400px;
+    padding: 20px;
+    border: 2px solid #333333;
+}</code></pre>
+
+      <p>
+        Теперь <code>width: 400px</code> - это полная ширина блока вместе с
+        padding и border. Содержимое автоматически станет уже. Так удобнее
+        работать, поэтому можно включать этот режим для всех элементов.
+      </p>
+
+      <pre><code>* {
+    box-sizing: border-box;
+}</code></pre>
+
+      <p>
+        <code>max-width</code> ограничивает ширину сверху, но позволяет блоку
+        сжиматься на узком экране:
+      </p>
+
+      <pre><code>main {
+    max-width: 960px;
+}</code></pre>
+
+      <h3>padding: внутренний отступ</h3>
+
+      <pre><code>.card {
+    padding: 20px;
+}</code></pre>
+
+      <p>Сокращённая запись работает так:</p>
+
+      <table>
+        <tr>
+          <th>Запись</th>
+          <th>Сверху</th>
+          <th>Справа</th>
+          <th>Снизу</th>
+          <th>Слева</th>
+        </tr>
+        <tr>
+          <td><code>padding: 20px;</code></td>
+          <td>20</td>
+          <td>20</td>
+          <td>20</td>
+          <td>20</td>
+        </tr>
+        <tr>
+          <td><code>padding: 20px 24px;</code></td>
+          <td>20</td>
+          <td>24</td>
+          <td>20</td>
+          <td>24</td>
+        </tr>
+        <tr>
+          <td><code>padding: 20px 24px 16px;</code></td>
+          <td>20</td>
+          <td>24</td>
+          <td>16</td>
+          <td>24</td>
+        </tr>
+        <tr>
+          <td><code>padding: 20px 24px 16px 12px;</code></td>
+          <td>20</td>
+          <td>24</td>
+          <td>16</td>
+          <td>12</td>
+        </tr>
+      </table>
+
+      <p>
+        Отдельные стороны задаются через <code>padding-top</code>,
+        <code>padding-right</code>, <code>padding-bottom</code> и
+        <code>padding-left</code>. <code>padding</code> не может быть
+        отрицательным, а фон блока закрашивает и padding.
+      </p>
+
+      <h3>border: рамка</h3>
+
+      <pre><code>.card {
+    border: 2px solid #1f4e5f;
+}</code></pre>
+
+      <p>Порядок значений: толщина, стиль, цвет.</p>
+
+      <table>
+        <tr>
+          <th>Стиль</th>
+          <th>Результат</th>
+        </tr>
+        <tr>
+          <td><code>solid</code></td>
+          <td>Сплошная рамка</td>
+        </tr>
+        <tr>
+          <td><code>dashed</code></td>
+          <td>Пунктирная рамка</td>
+        </tr>
+        <tr>
+          <td><code>dotted</code></td>
+          <td>Точечная рамка</td>
+        </tr>
+        <tr>
+          <td><code>none</code></td>
+          <td>Рамки нет</td>
+        </tr>
+      </table>
+
+      <p>Рамку можно задать только с одной стороны:</p>
+
+      <pre><code>.note {
+    border-left: 4px solid #f2c94c;
+}</code></pre>
+
+      <h3>margin: внешний отступ</h3>
+
+      <pre><code>.card {
+    margin: 24px 0;
+}</code></pre>
+
+      <p>
+        Сокращённая запись такая же, как у <code>padding</code>. Отдельные
+        стороны: <code>margin-top</code>, <code>margin-right</code>,
+        <code>margin-bottom</code>, <code>margin-left</code>.
+      </p>
+
+      <h4>Центрирование через margin: 0 auto</h4>
+
+      <pre><code>main {
+    max-width: 960px;
+    margin: 0 auto;
+}</code></pre>
+
+      <p>
+        <code>auto</code> слева и справа распределяет свободное место поровну.
+        Работает у блочного элемента с заданной шириной.
+      </p>
+
+      <div class="warning">
+        <strong>Схлопывание margin.</strong> Вертикальные отступы соседних
+        блоков могут не складываться, а объединяться: остаётся больший из них.
+        Если отступ кажется меньше ожидаемого, возможно, дело в этом.
+      </div>
+
+      <h3>Универсальный селектор *</h3>
+
+      <p><code>*</code> выбирает все элементы на странице:</p>
+
+      <pre><code>* {
+    box-sizing: border-box;
+}</code></pre>
+
+      <p>Полный сброс отступов выглядит так:</p>
+
+      <pre><code>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}</code></pre>
+
+      <div class="note">
+        <strong>После сброса</strong> страница станет «плотной»: заголовки и
+        абзацы прилипнут друг к другу, списки потеряют отступ слева. Это
+        нормально: дальше мы задаём свои отступы.
+      </div>
+
+      <h3>Блочные и строчные элементы</h3>
+
+      <table>
+        <tr>
+          <th>Блочные</th>
+          <th>Строчные</th>
+        </tr>
+        <tr>
+          <td>
+            <code>div</code>, <code>p</code>, <code>h1</code>–<code>h6</code>,
+            <code>section</code>, <code>article</code>, <code>header</code>,
+            <code>footer</code>, <code>main</code>, <code>ul</code>,
+            <code>ol</code>, <code>li</code>
+          </td>
+          <td>
+            <code>a</code>, <code>span</code>, <code>strong</code>,
+            <code>em</code>, <code>mark</code>, <code>small</code>
+          </td>
+        </tr>
+        <tr>
+          <td>Занимают всю ширину, начинаются с новой строки</td>
+          <td>Занимают свою ширину, стоят в строке</td>
+        </tr>
+        <tr>
+          <td><code>width</code> и <code>height</code> работают</td>
+          <td><code>width</code> и <code>height</code> не работают</td>
+        </tr>
+      </table>
+
+      <p>
+        У строчных элементов вертикальные <code>margin</code> и
+        <code>padding</code> ведут себя иначе. Поэтому ссылки меню пока
+        оформляем горизонтальным <code>margin</code>.
+      </p>
+
+      <p>
+        <strong>Где применяют блочные элементы.</strong> Для крупных частей
+        страницы: <code>header</code>, <code>main</code>, <code>footer</code>,
+        <code>section</code>, <code>article</code>. Для заголовков, абзацев,
+        списков, карточек и контейнеров. Им нужны новая строка, своя ширина,
+        отступы, рамка или фон.
+      </p>
+
+      <p>
+        <strong>Где применяют строчные элементы.</strong> Внутри текста: ссылки
+        <code>a</code>, выделения <code>strong</code>, <code>em</code>,
+        <code>mark</code>, <code>small</code> и <code>span</code> для части
+        фразы. Они не разрывают предложение. Картинка <code>img</code> по
+        умолчанию тоже ведёт себя как строчная.
+      </p>
+
+      <p>Пример: карточка игры.</p>
+
+      <pre><code>&lt;article class="card"&gt;
+    &lt;h2&gt;«Каркассон»&lt;/h2&gt;
+    &lt;p&gt;Игра для 2–5 человек. &lt;a href="games.html"&gt;Другие игры&lt;/a&gt;&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+
+      <p>
+        <code>article</code>, <code>h2</code> и <code>p</code> - блочные:
+        карточке можно задать ширину, <code>padding</code> и
+        <code>border</code>, а заголовок и абзац встанут друг под другом.
+        <code>a</code> - строчная: остаётся внутри абзаца.
+      </p>
+
+      <div class="note">
+        <strong>Вложенность.</strong> Блочный элемент может содержать блочные и
+        строчные. Строчный - только строчные и текст. Поэтому
+        <code>div</code> внутрь <code>span</code> не ставим.
+      </div>
+
+      <h3>Таблицы: рамки и border-collapse</h3>
+
+      <p>
+        Чтобы у таблицы были рамки, их задают ячейкам <code>th</code> и
+        <code>td</code>. Свойство <code>border-collapse: collapse</code> у самой
+        таблицы объединяет рамки соседних ячеек в одну линию.
+      </p>
+
+      <pre><code>table {
+    width: 100%;
+    margin: 16px 0 24px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    border: 1px solid #000;
+}</code></pre>
+
+      <div class="note">
+        <strong>Без <code>border-collapse</code></strong> у каждой ячейки
+        остаётся своя рамка, поэтому между соседними ячейками видна двойная
+        линия.
+      </div>
     </div>
   </body>
 </html>
